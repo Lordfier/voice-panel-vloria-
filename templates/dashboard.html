@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Panel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">voice<span>panel</span></h1>
+    <a href="{{ url_for('logout') }}" class="logout">Sign out</a>
+  </header>
+
+  <main class="wrap">
+
+    <section class="add-card">
+      <h2>Add an account</h2>
+      <form id="add-form" class="add-form">
+        <input type="text" id="f-label" placeholder="Label (e.g. Alt 1)" required>
+        <input type="text" id="f-token" placeholder="Discord token" required>
+        <input type="text" id="f-guild" placeholder="Server (guild) ID" required>
+        <button type="submit">Add account</button>
+      </form>
+      <p class="hint">Tokens stay on your server only, behind your password.</p>
+    </section>
+
+    <section id="accounts" class="accounts">
+      {% if not accounts %}
+        <p class="empty">No accounts yet. Add one above to get started.</p>
+      {% endif %}
+    </section>
+
+  </main>
+
+  <template id="account-template">
+    <article class="account-card" data-id="">
+      <div class="account-head">
+        <span class="dot"></span>
+        <h3 class="label"></h3>
+        <button class="delete-btn" title="Remove account">&times;</button>
+      </div>
+      <p class="status-detail"></p>
+      <div class="voice-row">
+        <select class="channel-select">
+          <option value="">Loading channels…</option>
+        </select>
+      </div>
+      <div class="mute-row">
+        <label><input type="checkbox" class="mute-check" checked> self-mute</label>
+        <label><input type="checkbox" class="deaf-check" checked> self-deaf</label>
+      </div>
+      <div class="btn-row">
+        <button class="start-btn">Start</button>
+        <button class="join-btn">Join selected channel</button>
+        <button class="leave-btn">Leave voice</button>
+        <button class="stop-btn">Stop</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
